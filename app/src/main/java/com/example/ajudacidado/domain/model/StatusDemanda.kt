@@ -5,5 +5,6 @@ enum class StatusDemanda {
     EM_ANALISE,
     EM_ANDAMENTO,
     CONCLUIDA,
-    RECUSADA
+    RECUSADA,
+    CANCELADA
 }

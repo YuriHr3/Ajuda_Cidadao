@@ -7,7 +7,7 @@ import com.example.ajudacidado.data.local.entity.DemandaEntity
 
 @Database(
     entities = [DemandaEntity::class],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {

@@ -1,4 +1,3 @@
-
 package com.example.ajudacidado.domain.usecase
 
 import com.example.ajudacidado.domain.model.*
@@ -10,6 +9,7 @@ import org.junit.Test
 class RegistrarDemandaUseCaseTest {
 
     private class FakeDemandaRepository : DemandaRepository {
+
         val demandas = mutableListOf<Demanda>()
 
         override suspend fun registrar(demanda: Demanda) {
@@ -22,6 +22,14 @@ class RegistrarDemandaUseCaseTest {
 
         override suspend fun listarTodas(): List<Demanda> {
             return demandas.toList()
+        }
+
+        override suspend fun cancelar(id: String) {
+            // Implementação vazia para o teste
+        }
+
+        override suspend fun recusar(id: String) {
+            // Implementação vazia para o teste
         }
     }
 

@@ -9,4 +9,8 @@ interface DemandaRepository {
     suspend fun buscarPorId(id: String): Demanda?
 
     suspend fun listarTodas(): List<Demanda>
+
+    suspend fun cancelar(id: String)
+
+    suspend fun recusar(id: String)
 }

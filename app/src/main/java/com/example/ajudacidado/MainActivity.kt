@@ -36,11 +36,15 @@ import com.example.ajudacidado.ui.VozCidadaNavigationBar
 import com.example.ajudacidado.ui.theme.AjudaCidadãoTheme
 import java.util.UUID
 import androidx.compose.runtime.Composable
+import com.example.ajudacidado.worker.AgendamentoLimpezaDemandas
 
 class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        AgendamentoLimpezaDemandas.agendar(this)
+
         enableEdgeToEdge()
 
         val database = DatabaseProvider.getDatabase(this)
@@ -168,6 +172,14 @@ fun AppVozCidada(viewModel: DemandaViewModel) {
                             demanda = demanda,
                             onVoltar = {
                                 telaAtual = 2
+                            },
+                            onCancelar = {
+                                viewModel.cancelarDemanda(demanda.id) { sucesso ->
+                                    if (sucesso) {
+                                        demandaSelecionada = null
+                                        telaAtual = 2
+                                    }
+                                }
                             }
                         )
                     }

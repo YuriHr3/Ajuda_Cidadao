@@ -18,6 +18,25 @@ interface DemandaDao {
     @Query("SELECT * FROM demandas ORDER BY dataCriacao DESC")
     suspend fun listarTodas(): List<DemandaEntity>
 
+    @Query("""
+        UPDATE demandas 
+        SET status = :novoStatus, dataAlteracaoStatus = :dataAlteracaoStatus 
+        WHERE id = :id
+    """)
+    suspend fun atualizarStatus(
+        id: String,
+        novoStatus: String,
+        dataAlteracaoStatus: Long?
+    )
+
+    @Query("""
+        DELETE FROM demandas 
+        WHERE status IN ('CANCELADA', 'RECUSADA') 
+        AND dataAlteracaoStatus IS NOT NULL 
+        AND dataAlteracaoStatus <= :limite
+    """)
+    suspend fun excluirDemandasExpiradas(limite: Long)
+
     @Query("DELETE FROM demandas WHERE id = :id")
     suspend fun excluirPorId(id: String)
 }

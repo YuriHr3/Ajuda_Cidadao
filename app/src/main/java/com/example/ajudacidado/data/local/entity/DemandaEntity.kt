@@ -14,5 +14,6 @@ data class DemandaEntity(
     val prioridade: String,
     val status: String,
     val localizacao: String?,
-    val dataCriacao: Long
+    val dataCriacao: Long,
+    val dataAlteracaoStatus: Long? = null
 )

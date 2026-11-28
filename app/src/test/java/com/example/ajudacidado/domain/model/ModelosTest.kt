@@ -1,4 +1,3 @@
-
 package com.example.ajudacidado.domain.model
 
 import org.junit.Assert.assertEquals
@@ -17,8 +16,8 @@ class ModelosTest {
     }
 
     @Test
-    fun devePossuirCincoStatusDeDemanda() {
-        assertEquals(5, StatusDemanda.values().size)
+    fun devePossuirSeisStatusDeDemanda() {
+        assertEquals(6, StatusDemanda.values().size)
     }
 
     @Test
