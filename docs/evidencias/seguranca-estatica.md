@@ -12,3 +12,7 @@ Executada em 28/11/2026 no código-fonte versionado. Esta é uma inspeção est�
 ## Resultado
 
 Não foi identificado segredo textual ou superfície de rede no código auditado. Permanecem riscos: backup Android está habilitado, não existe autenticação real, e não foi executado scanner de CVEs. Esses riscos estão documentados no relatório de qualidade.
+
+## Verificação adicional do APK
+
+Foi executado `apksigner verify --verbose --print-certs` sobre o APK Debug gerado pelo Gradle. A verificação confirmou a assinatura APK v2 do certificado de depuração; v1, v3, v3.1, v3.2 e v4 não estão presentes nesse artefato Debug. Este resultado comprova a integridade de assinatura disponível no artefato gerado; não é uma certificação de segurança do aplicativo.

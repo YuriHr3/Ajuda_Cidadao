@@ -27,7 +27,7 @@ Há casos válidos, campos ausentes/em branco, ordenação e falhas do repositor
 
 ## CI/CD e ações imediatas
 
-`.github/workflows/ci.yml` executa testes unitários, lint e build em `push` para `main` e pull requests para `main`. Não executa instrumentados, cobertura ou análise de segurança. A evidência válida de CI deve ser uma execução verde de pull request.
+`.github/workflows/ci.yml` executa testes unitários, lint e build em `push` para `main` e pull requests para `main`. Não executa instrumentados, cobertura ou análise de segurança. O GitHub CLI não estava disponível no ambiente, portanto não foi possível verificar uma execução remota; não se declara CI remoto aprovado.
 
 1. Criar teste Compose de cadastro e lista.
 2. Medir cobertura e verificar dependências antes da apresentação.
